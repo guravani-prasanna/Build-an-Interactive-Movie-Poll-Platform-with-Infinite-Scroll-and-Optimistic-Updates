@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:8080/api
+    depends_on:
+      - mock-server
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+  mock-server:
+    build: ./mock-server
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./mock-server:/app
+      - /app/node_modules
